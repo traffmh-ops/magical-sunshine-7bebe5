@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iSound — Оформлення замовлення</title>
+  <meta name="description" content="Оформіть замовлення на AirPods, Apple Watch та інші аксесуари Apple з доставкою Новою Поштою по всій Україні.">
+  <link rel="icon" href="images/pfavico.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/checkout-form.css">
+  <style>
+    /* Page-level styles for standalone checkout page */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--ck-bg, #0d0d0d);
+      min-height: 100vh;
+    }
+
+    /* Simple top nav bar */
+    .ck-page-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      background: rgba(13, 13, 13, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1a1a1a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .ck-page-nav a {
+      color: #f0f0f0;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .ck-page-nav a span {
+      color: #a78bfa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="ck-page-nav">
+    <a href="index.html"><span>i</span>Sound — Оформлення</a>
+  </nav>
+
+  <!-- Checkout Form -->
+  <div id="isound-checkout-form">
+
+    <div class="ck-form-header">
+      <h2>Оформлення замовлення</h2>
+      <p>Заповніть дані для доставки Новою Поштою</p>
+    </div>
+
+    <form id="ck-order-form" novalidate>
+
+      <!-- ═══ Contact Info ═══ -->
+      <section class="ck-section">
+        <h3 class="ck-section__title">
+          <span class="ck-icon">👤</span>
+          Контактні дані
+        </h3>
+
+        <div class="ck-row">
+          <div class="ck-form-group">
+            <label for="ck-fullname">Повне ім'я *</label>
+            <input type="text" id="ck-fullname" class="ck-input" placeholder="Прізвище Ім'я По батькові" autocomplete="name">
+            <div class="ck-error-msg" id="ck-error-fullname">Введіть ваше ім'я</div>
+          </div>
+
+          <div class="ck-form-group">
+            <label for="ck-phone">Телефон *</label>
+            <input type="tel" id="ck-phone" class="ck-input" placeholder="+380 __ ___ __ __" autocomplete="tel">
+            <div class="ck-error-msg" id="ck-error-phone">Введіть номер телефону</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Payment Method ═══ -->
+      <section class="ck-section">
+        <h3 class="ck-section__title">
+          <span class="ck-icon">💳</span>
+          Спосіб оплати
+        </h3>
+
+        <div class="ck-radio-group" id="ck-payment-group">
+          <label class="ck-radio-option">
+            <input type="radio" name="ck-payment" value="cash_on_delivery">
+            <span class="ck-radio-circle"></span>
+            <span class="ck-radio-label">Накладений платіж (оплата при отриманні)</span>
+          </label>
+
+          <label class="ck-radio-option">
+            <input type="radio" name="ck-payment" value="card_online">
+            <span class="ck-radio-circle"></span>
+            <span class="ck-radio-label">Оплата карткою онлайн</span>
+          </label>
+
+          <label class="ck-radio-option">
+            <input type="radio" name="ck-payment" value="privat24">
+            <span class="ck-radio-circle"></span>
+            <span class="ck-radio-label">Приват24 / Переказ на картку</span>
+          </label>
+        </div>
+
+        <div class="ck-error-msg" id="ck-error-payment">Оберіть спосіб оплати</div>
+      </section>
+
+      <!-- ═══ Delivery Method ═══ -->
+      <section class="ck-section">
+        <h3 class="ck-section__title">
+          <span class="ck-icon">📦</span>
+          Спосіб доставки
+        </h3>
+
+        <div class="ck-radio-group" id="ck-delivery-group">
+          <label class="ck-radio-option">
+            <input type="radio" name="ck-delivery" value="nova_poshta_branch">
+            <span class="ck-radio-circle"></span>
+            <span class="ck-radio-label">Нова Пошта — Відділення</span>
+          </label>
+
+          <label class="ck-radio-option">
+            <input type="radio" name="ck-delivery" value="nova_poshta_postomat">
+            <span class="ck-radio-circle"></span>
+            <span class="ck-radio-label">Нова Пошта — Поштомат</span>
+          </label>
+        </div>
+
+        <div class="ck-error-msg" id="ck-error-delivery">Оберіть спосіб доставки</div>
+      </section>
+
+      <!-- ═══ Delivery Details (shown after delivery method selected) ═══ -->
+      <section class="ck-section" id="ck-delivery-details" style="display: none;">
+        <h3 class="ck-section__title">
+          <span class="ck-icon">📍</span>
+          Адреса доставки
+        </h3>
+
+        <!-- Region -->
+        <div class="ck-form-group">
+          <label for="ck-region">Область *</label>
+          <div class="ck-select-wrapper">
+            <select id="ck-region" class="ck-select">
+              <option value="" disabled selected>Оберіть область</option>
+            </select>
+          </div>
+          <div class="ck-error-msg" id="ck-error-region">Оберіть область</div>
+        </div>
+
+        <!-- City -->
+        <div class="ck-form-group">
+          <label for="ck-city">Місто *</label>
+          <div class="ck-select-wrapper">
+            <select id="ck-city" class="ck-select" disabled>
+              <option value="" disabled selected>Оберіть місто</option>
+            </select>
+          </div>
+          <div class="ck-error-msg" id="ck-error-city">Оберіть місто</div>
+          <p class="ck-hint" id="ck-city-hint" style="display: none;">Спочатку оберіть область</p>
+        </div>
+
+        <!-- Branch / Postomat -->
+        <div class="ck-form-group" id="ck-point-group">
+          <label for="ck-point" id="ck-point-label">Відділення Нової Пошти *</label>
+          <div class="ck-select-wrapper">
+            <select id="ck-point" class="ck-select" disabled>
+              <option value="" disabled selected>Оберіть відділення</option>
+            </select>
+          </div>
+          <div class="ck-error-msg" id="ck-error-point">Оберіть пункт видачі</div>
+        </div>
+      </section>
+
+      <!-- ═══ Comment ═══ -->
+      <section class="ck-section">
+        <h3 class="ck-section__title">
+          <span class="ck-icon">💬</span>
+          Коментар до замовлення
+        </h3>
+
+        <div class="ck-form-group">
+          <textarea id="ck-comment" class="ck-textarea" placeholder="Додаткові побажання щодо замовлення (необов'язково)..." rows="3"></textarea>
+        </div>
+      </section>
+
+      <!-- ═══ Submit ═══ -->
+      <div class="ck-submit-wrapper">
+        <button type="submit" class="ck-submit-btn">
+          Оформити замовлення
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/checkout-mock-data.js"></script>
+  <script src="js/checkout-form.js"></script>
+
+<script src="js/cart-system.js"></script></body>
+</html>

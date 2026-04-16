@@ -1,0 +1,426 @@
+/* ============================================
+   iSound Checkout Form — Delivery & Payment
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ---------- Variables ---------- */
+:root {
+  --ck-bg: #0d0d0d;
+  --ck-card-bg: #161616;
+  --ck-card-border: #2a2a2a;
+  --ck-accent: #a78bfa;
+  --ck-accent-hover: #c4b5fd;
+  --ck-accent-dim: rgba(167, 139, 250, 0.12);
+  --ck-text: #f0f0f0;
+  --ck-text-muted: #8a8a8a;
+  --ck-text-dim: #555;
+  --ck-input-bg: #1c1c1c;
+  --ck-input-border: #333;
+  --ck-input-focus: #a78bfa;
+  --ck-error: #f87171;
+  --ck-success: #34d399;
+  --ck-radius: 12px;
+  --ck-radius-sm: 8px;
+  --ck-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --ck-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --ck-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ---------- Container ---------- */
+#isound-checkout-form {
+  font-family: var(--ck-font);
+  color: var(--ck-text);
+  max-width: 620px;
+  margin: 40px auto;
+  padding: 0 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Section Card ---------- */
+.ck-section {
+  background: var(--ck-card-bg);
+  border: 1px solid var(--ck-card-border);
+  border-radius: var(--ck-radius);
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--ck-shadow);
+  transition: border-color var(--ck-transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.ck-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ck-accent), transparent 80%);
+  opacity: 0;
+  transition: opacity var(--ck-transition);
+}
+
+.ck-section:focus-within::before {
+  opacity: 1;
+}
+
+.ck-section:focus-within {
+  border-color: var(--ck-accent-dim);
+}
+
+/* ---------- Section Title ---------- */
+.ck-section__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ck-text);
+  margin: 0 0 20px 0;
+  letter-spacing: -0.01em;
+}
+
+.ck-section__title .ck-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--ck-accent-dim);
+  color: var(--ck-accent);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* ---------- Form Group ---------- */
+.ck-form-group {
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.ck-form-group:last-child {
+  margin-bottom: 0;
+}
+
+.ck-form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ck-text-muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
+  transition: color var(--ck-transition);
+}
+
+.ck-form-group:focus-within label {
+  color: var(--ck-accent);
+}
+
+/* ---------- Inputs & Selects ---------- */
+.ck-input,
+.ck-select,
+.ck-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: var(--ck-font);
+  color: var(--ck-text);
+  background: var(--ck-input-bg);
+  border: 1px solid var(--ck-input-border);
+  border-radius: var(--ck-radius-sm);
+  outline: none;
+  transition: border-color var(--ck-transition), box-shadow var(--ck-transition), background var(--ck-transition);
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.ck-input:focus,
+.ck-select:focus,
+.ck-textarea:focus {
+  border-color: var(--ck-input-focus);
+  box-shadow: 0 0 0 3px var(--ck-accent-dim);
+  background: #1f1f1f;
+}
+
+.ck-input::placeholder,
+.ck-textarea::placeholder {
+  color: var(--ck-text-dim);
+}
+
+/* Select arrow */
+.ck-select-wrapper {
+  position: relative;
+}
+
+.ck-select-wrapper::after {
+  content: '▾';
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ck-text-dim);
+  font-size: 14px;
+  pointer-events: none;
+  transition: color var(--ck-transition);
+}
+
+.ck-select-wrapper:focus-within::after {
+  color: var(--ck-accent);
+}
+
+.ck-select {
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+/* Disabled state */
+.ck-select:disabled,
+.ck-input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: #141414;
+}
+
+/* Textarea */
+.ck-textarea {
+  min-height: 80px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* ---------- Radio Groups ---------- */
+.ck-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ck-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--ck-input-bg);
+  border: 1px solid var(--ck-input-border);
+  border-radius: var(--ck-radius-sm);
+  cursor: pointer;
+  transition: all var(--ck-transition);
+  user-select: none;
+}
+
+.ck-radio-option:hover {
+  border-color: var(--ck-accent-dim);
+  background: #1e1e1e;
+}
+
+.ck-radio-option.is-selected {
+  border-color: var(--ck-accent);
+  background: var(--ck-accent-dim);
+}
+
+.ck-radio-option input[type="radio"] {
+  display: none;
+}
+
+/* Custom radio circle */
+.ck-radio-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--ck-input-border);
+  flex-shrink: 0;
+  position: relative;
+  transition: all var(--ck-transition);
+}
+
+.ck-radio-option.is-selected .ck-radio-circle {
+  border-color: var(--ck-accent);
+}
+
+.ck-radio-circle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ck-accent);
+  transition: transform var(--ck-transition);
+}
+
+.ck-radio-option.is-selected .ck-radio-circle::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.ck-radio-label {
+  font-size: 14px;
+  color: var(--ck-text);
+  font-weight: 400;
+}
+
+/* ---------- Validation Error ---------- */
+.ck-error-msg {
+  font-size: 12px;
+  color: var(--ck-error);
+  margin-top: 5px;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  animation: ck-fade-in 0.2s ease;
+}
+
+.ck-error-msg.is-visible {
+  display: flex;
+}
+
+.ck-error-msg::before {
+  content: '⚠';
+  font-size: 11px;
+}
+
+.ck-input.is-invalid,
+.ck-select.is-invalid {
+  border-color: var(--ck-error);
+}
+
+.ck-input.is-invalid:focus,
+.ck-select.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);
+}
+
+/* ---------- Submit Button ---------- */
+.ck-submit-wrapper {
+  padding-top: 4px;
+}
+
+.ck-submit-btn {
+  width: 100%;
+  padding: 16px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--ck-font);
+  color: #000;
+  background: linear-gradient(135deg, var(--ck-accent), #818cf8);
+  border: none;
+  border-radius: var(--ck-radius-sm);
+  cursor: pointer;
+  transition: all var(--ck-transition);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+
+.ck-submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transition: left 0.6s ease;
+}
+
+.ck-submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(167, 139, 250, 0.3);
+}
+
+.ck-submit-btn:hover::before {
+  left: 100%;
+}
+
+.ck-submit-btn:active {
+  transform: translateY(0);
+}
+
+/* ---------- Animations ---------- */
+@keyframes ck-fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ck-animate-in {
+  animation: ck-fade-in 0.35s ease both;
+}
+
+/* ---------- Row layout ---------- */
+.ck-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ---------- Divider ---------- */
+.ck-divider {
+  height: 1px;
+  background: var(--ck-card-border);
+  margin: 20px 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  #isound-checkout-form {
+    padding: 0 12px;
+    margin: 24px auto;
+  }
+
+  .ck-section {
+    padding: 20px 16px;
+    border-radius: 10px;
+  }
+
+  .ck-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .ck-section__title {
+    font-size: 15px;
+  }
+
+  .ck-submit-btn {
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+
+  .ck-radio-option {
+    padding: 10px 12px;
+  }
+}
+
+/* ---------- Form header ---------- */
+.ck-form-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.ck-form-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ck-text);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.02em;
+}
+
+.ck-form-header p {
+  font-size: 14px;
+  color: var(--ck-text-muted);
+  margin: 0;
+}
+
+/* ---------- Point label hint ---------- */
+.ck-hint {
+  font-size: 12px;
+  color: var(--ck-text-dim);
+  margin-top: 4px;
+  font-style: italic;
+}
